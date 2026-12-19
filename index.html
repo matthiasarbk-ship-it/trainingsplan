@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trainingsplan Boxen + Kraft</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f4f4f2;--ink:#15171a;--mut:#585e66;--line:#dcdee2;--card:#ffffff;--hero:#16181d;--red:#e5383b;--c:var(--red)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.05;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+header{background:var(--hero);color:#f1f2f4;padding-block:28px 0}
+h1{font-size:clamp(32px,5vw,50px)}
+.sub{color:#c0c5cc;max-width:44em;margin:8px 0 0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px}
+.wd{appearance:none;border:0;border-radius:12px 12px 0 0;padding:12px 6px 14px;background:#22262d;color:#d9dce0;font:inherit;cursor:pointer;text-align:left;min-height:96px;display:flex;flex-direction:column;gap:4px}
+.wd b{font:600 20px Oswald,sans-serif;color:#fff}
+.wd small{font-size:13px;line-height:1.3;color:#a9aeb6}
+.wd i{display:block;height:6px;border-radius:3px;background:#3a3f48;margin-top:auto;overflow:hidden}
+.wd i span{display:block;height:100%;background:var(--dc)}
+.wd.rest{background:#1c1f24;cursor:default}
+.wd.rest b{color:#7d838c}
+.wd[aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.wd[aria-pressed=true] b{color:var(--ink)}
+.wd[aria-pressed=true] small{color:var(--mut)}
+.wd:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+main{padding-block:26px 10px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end}
+.top h2{font-size:clamp(30px,4vw,44px)}
+.top h2 span{color:var(--c)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-size:14px;padding:4px 11px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.why{margin:12px 0 0;color:var(--mut);max-width:62em}
+.amp{display:flex;gap:6px;flex-wrap:wrap}
+.amp p{width:100%;margin:0;font-size:14px;color:var(--mut)}
+.ab{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ab i{width:12px;height:12px;border-radius:50%;background:var(--a)}
+.ab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ampnote{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:22px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 8px}
+.blk h3{font-size:22px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.blk h3 small{font:14px Inter,sans-serif;color:var(--mut)}
+.ex{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.blk h3+.ex{border-top:0;margin-top:6px}
+.ex.off{opacity:.38}
+.ex.off .sets{display:none}
+.en{font-weight:600}
+.en a{font-weight:400;font-size:13px;color:var(--mut);margin-left:6px;white-space:nowrap}
+.dose{font:600 18px Oswald,sans-serif;color:var(--c);text-align:right;white-space:nowrap}
+.nt{grid-column:1/-1;font-size:14px;color:var(--mut);margin:0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap;color:var(--mut);font-size:14px}
+.reset{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.restbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:20px}
+.restbox ul{margin:8px 0 0;padding-left:20px}
+.dark{background:var(--hero);color:#eef0f2;padding-block:40px;margin-top:40px}
+.dark h2{font-size:clamp(26px,3.4vw,38px)}
+.dark .lead{color:#b5bac2;max-width:60em;margin:8px 0 0}
+.load{margin-top:22px;display:grid;gap:10px}
+.lr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center}
+.lr b{font:600 17px Oswald,sans-serif}
+.lt{height:30px;border-radius:8px;background:#23272e;display:flex;overflow:hidden}
+.lt span{display:flex;align-items:center;padding-left:10px;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden}
+.lg{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:14px;color:#b5bac2}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px 30px;margin-top:28px}
+.rules h3{font-size:20px;color:#fff;margin-bottom:4px}
+.rules p{margin:0;color:#c4c8ce}
+.rules strong{color:#ff7b7d}
+footer{padding:22px 0 40px;color:var(--mut);font-size:14px}
+@media(max-width:700px){.week{grid-template-columns:repeat(4,minmax(0,1fr))}.wd.rest{display:none}.top{grid-template-columns:1fr}.wd{border-radius:12px;margin-bottom:6px}}
+@media(prefers-reduced-motion:no-preference){.sets span,.ab{transition:background .15s}}
+.sets{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:6px}
+.sr{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid var(--line);border-radius:10px}
+.sr.ok{border-color:var(--c);background:var(--card)}
+.si{flex:none;width:22px;text-align:center;font:600 15px Oswald,sans-serif;color:var(--mut)}
+.sr input[type=text]{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;text-align:center;padding:0 2px}
+.sr input::placeholder{color:var(--mut)}
+.sr .u{flex:none;font-size:12px;color:var(--mut)}
+.tick{position:relative;display:inline-flex}
+.tick input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.tick span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:40px;border-radius:10px;border:1px solid var(--line);font-size:14px;color:var(--mut)}
+.tick input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
+.tick input:focus-visible+span{outline:3px solid #3b82f6;outline-offset:2px}
+.last{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--mut)}
+.cp{min-height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--line);background:transparent;color:var(--ink);font:13px Inter,sans-serif;cursor:pointer}
+.pr{font:600 13px Inter,sans-serif;color:#fff;background:#2fa36b;border-radius:10px;padding:1px 8px}
+.log{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-top:18px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.log label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.log input{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 10px}
+.log input[type=text]{width:7em}
+.sync{margin-left:auto;font-size:14px;color:var(--mut)}
+#fort{padding-block:34px 6px}
+#fort h2{font-size:clamp(28px,3.6vw,40px)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin-top:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi b{display:block;font:600 34px Oswald,sans-serif;line-height:1.05}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi em{font-style:normal;font-size:14px;color:#2fa36b}
+.pick{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.pick button{min-height:40px;padding:0 13px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:15px Inter,sans-serif;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chart{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.chart h3{font-size:22px}
+.chart p{margin:4px 0 0;color:var(--mut);font-size:14px}
+#svg{width:100%;height:220px;display:block;margin-top:8px}
+#svg text{fill:var(--mut);font:12px Inter,sans-serif}
+.hist{margin:10px 0 0;padding:0;list-style:none;font-size:14px}
+.hist li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.hist li b{font-weight:600}
+
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101215;--ink:#eceef0;--mut:#a3a9b1;--line:#2a2e34;--card:#1a1d21}}
+:root[data-theme=dark]{color-scheme:dark}
+@supports (color:color-mix(in srgb,red 50%,blue)){
+.ampnote{background:color-mix(in srgb,var(--a) 14%,var(--card));border:1px solid color-mix(in srgb,var(--a) 40%,var(--line))}
+
+.sr.ok{background:color-mix(in srgb,var(--c) 10%,var(--card))}
+
+.sr input::placeholder{color:color-mix(in srgb,var(--mut) 70%,transparent)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1>Kraft nach dem Boxen</h1>
+  <p class="sub">Vier Tage im Gym, jeweils Boxen zuerst und Kraft danach. Montag und Sonntag bauen den Oberkörper, Mittwoch die Beine, Freitag bleibt nach dem Sparring kurz. Klimmzüge und Rumpf sind jeden Tag dabei. Ziel: athletisch, stark, Recomp.</p>
+  <div class="week" id="week" role="group" aria-label="Wochentag wählen"></div>
+ </div>
+</header>
+
+<main class="wrap" id="day"></main>
+<noscript><div class="wrap"><p class="ampnote" style="--a:#e0a526;background:#e0a52622;border-color:#e0a52666">Du siehst gerade die Vorschau ohne Tracking. Zum Eintragen deiner Sätze die Datei in einem Browser öffnen.</p><section style="margin:28px 0"><h2>Montag: <span style="color:#e5383b">Oberkörper schwer</span></h2><div class="meta"><span class="tag">Boxen 18:30, meist Kondition</span><span class="tag">ca. 40 min Kraft</span></div><p class="why">Nach Kondi sind Beine und Lunge platt, Brust und Rücken aber noch frisch. Deshalb die schweren Grundübungen für oben. Dips und Klimmzüge zuerst, solange die Kraft da ist.</p><div class="blocks"><div class="blk"><h3>Kraft<small>2–3 min Pause</small></h3><div class="ex"><div class="en">Dips (gewichtet)</div><div class="dose" style="color:#e5383b">4 × 5–6</div><p class="nt">Schwerer Tag. Oben Schultern tief, unten 90° im Ellbogen.</p></div><div class="ex"><div class="en">Klimmzüge (schwer) <a href="rumpf-katalog.html">Katalog Nr. 33</a></div><div class="dose" style="color:#e5383b">4 × 5–6</div><p class="nt">Mit Gewicht, sobald 3 × 8 sauber klappt.</p></div><div class="ex"><div class="en">Langhantel-Rudern vorgebeugt <a href="rumpf-katalog.html">Katalog Nr. 35</a></div><div class="dose" style="color:#e5383b">3 × 8</div><p class="nt">Rücken gerade, zum Bauchnabel ziehen.</p></div><div class="ex"><div class="en">Bankdrücken <span class="tag" style="font-size:12px;padding:1px 8px">optional</span></div><div class="dose" style="color:#e5383b">3 × 6–8</div><p class="nt">Nur wenn noch Zeit ist. Stand jetzt 60 kg, locker steigern.</p></div></div><div class="blk"><h3>Rumpf: Flanken<small>60 s Pause</small></h3><div class="ex"><div class="en">Seitstütz mit Hüftheben <a href="rumpf-katalog.html">Katalog Nr. 2</a></div><div class="dose" style="color:#e5383b">3 × 12 / Seite</div></div><div class="ex"><div class="en">Pallof Press <a href="rumpf-katalog.html">Katalog Nr. 7</a></div><div class="dose" style="color:#e5383b">3 × 10 / Seite, 2 s halten</div><p class="nt">Anti-Rotation, perfekt für den Clinch.</p></div></div></div></section><section style="margin:28px 0"><h2>Mittwoch: <span style="color:#3b82f6">Beine + Rücken</span></h2><div class="meta"><span class="tag">Boxen 18:30, meist Technik</span><span class="tag">ca. 45 min Kraft</span></div><p class="why">Technik kostet wenig Kraft in den Beinen. Das ist dein einziger echter Beintag, also hier Kniebeugen und Hüftstrecker. Klimmzüge diesmal leichter mit mehr Wiederholungen.</p><div class="blocks"><div class="blk"><h3>Kraft<small>2–3 min Pause</small></h3><div class="ex"><div class="en">Kniebeugen</div><div class="dose" style="color:#3b82f6">4 × 5</div><p class="nt">Stand 70 kg. Jede Woche +2,5 bis 5 kg, solange die Technik hält.</p></div><div class="ex"><div class="en">Rumänisches Kreuzheben <a href="rumpf-katalog.html">Katalog Nr. 29</a></div><div class="dose" style="color:#3b82f6">3 × 6–8</div><p class="nt">Hüfte nach hinten, Stange am Bein entlang.</p></div><div class="ex"><div class="en">Klimmzüge (Volumen) <a href="rumpf-katalog.html">Katalog Nr. 33</a></div><div class="dose" style="color:#3b82f6">3 × 8–10</div><p class="nt">Körpergewicht. Bei Bedarf Band oder Negativ-Wdh.</p></div><div class="ex"><div class="en">Bulgarische Split Squats <span class="tag" style="font-size:12px;padding:1px 8px">optional</span></div><div class="dose" style="color:#3b82f6">3 × 8 / Bein</div><p class="nt">Leiste im Blick behalten, Schritt nicht zu weit.</p></div></div><div class="blk"><h3>Rumpf: Unterbauch + Leiste<small>60 s Pause</small></h3><div class="ex"><div class="en">Copenhagen Plank <a href="rumpf-katalog.html">Katalog Nr. 3</a></div><div class="dose" style="color:#3b82f6">3 × 20 s / Seite</div><p class="nt">Pflicht für die Leiste. Einstieg mit Knie auf der Bank.</p></div><div class="ex"><div class="en">Hängendes Beinheben <a href="rumpf-katalog.html">Katalog Nr. 10</a></div><div class="dose" style="color:#3b82f6">3 × 8–10</div><p class="nt">Becken einrollen, 3 s ablassen. Zieht die Leiste: Reverse Crunch.</p></div></div></div></section><section style="margin:28px 0"><h2>Freitag: <span style="color:#f08c2b">Kurz und leicht</span></h2><div class="meta"><span class="tag">Sparring 18:30</span><span class="tag">ca. 25 min Kraft</span></div><p class="why">Sparring belastet Kopf und Nervensystem. Deshalb nichts Schweres, keine Maximalsätze. Nur Klimmzug-Technik, Haltung und tiefe Rumpfstabilität, die die Wirbelsäule nach dem Sparring wieder sortiert.</p><div class="blocks"><div class="blk"><h3>Kraft leicht<small>90 s Pause</small></h3><div class="ex"><div class="en">Klimmzüge (submaximal) <a href="rumpf-katalog.html">Katalog Nr. 33</a></div><div class="dose" style="color:#f08c2b">3 × 2 vor Versagen</div><p class="nt">Nicht ausbelasten. Saubere Wiederholungen sammeln.</p></div><div class="ex"><div class="en">Australian Pull-ups <a href="rumpf-katalog.html">Katalog Nr. 34</a></div><div class="dose" style="color:#f08c2b">3 × 12</div><p class="nt">Für den oberen Rücken und die Haltung.</p></div><div class="ex"><div class="en">Farmer’s Walk <a href="rumpf-katalog.html">Katalog Nr. 39</a> <span class="tag" style="font-size:12px;padding:1px 8px">optional</span></div><div class="dose" style="color:#f08c2b">3 × 40 m</div><p class="nt">Schwer, aber locker. Griff und Rumpf. Gewicht pro Hand.</p></div></div><div class="blk"><h3>Rumpf: Stabilität<small>45 s Pause</small></h3><div class="ex"><div class="en">Dead Bug <a href="rumpf-katalog.html">Katalog Nr. 21</a></div><div class="dose" style="color:#f08c2b">3 × 8 / Seite</div></div><div class="ex"><div class="en">Bird Dog <a href="rumpf-katalog.html">Katalog Nr. 27</a></div><div class="dose" style="color:#f08c2b">2 × 8 / Seite</div></div><div class="ex"><div class="en">Seitstütz <a href="rumpf-katalog.html">Katalog Nr. 1</a></div><div class="dose" style="color:#f08c2b">2 × 30–45 s / Seite</div></div></div></div></section><section style="margin:28px 0"><h2>Sonntag: <span style="color:#2fa36b">Ganzkörper + Skills</span></h2><div class="meta"><span class="tag">Freies Training 10:00</span><span class="tag">ca. 60 min Kraft</span></div><p class="why">Du bestimmst selbst, also nur 20 min Boxen (Sack, Schatten) und dann der größte Kraftblock der Woche. Dips mit vielen Wiederholungen als Gegenstück zum schweren Montag, dazu Calisthenics-Skills für den Rumpf und Dehnen.</p><div class="blocks"><div class="blk"><h3>Boxen frei<small>20 min</small></h3><div class="ex"><div class="en">Schattenboxen</div><div class="dose" style="color:#2fa36b">3 × 3 min</div><p class="nt">Locker warm werden, Technik vom Mittwoch wiederholen.</p></div><div class="ex"><div class="en">Sandsack <span class="tag" style="font-size:12px;padding:1px 8px">optional</span></div><div class="dose" style="color:#2fa36b">4 × 3 min</div><p class="nt">Kombinationen, 1 min Pause.</p></div></div><div class="blk"><h3>Kraft<small>2 min Pause</small></h3><div class="ex"><div class="en">Dips (Volumen)</div><div class="dose" style="color:#2fa36b">4 × 8–12</div><p class="nt">Leichter als Montag, voller Bewegungsumfang.</p></div><div class="ex"><div class="en">Klimmzüge (schwer) <a href="rumpf-katalog.html">Katalog Nr. 33</a></div><div class="dose" style="color:#2fa36b">4 × 4–6</div><p class="nt">Wie Montag. Gewicht erst ab 3 × 8 sauber.</p></div><div class="ex"><div class="en">Schulterdrücken stehend (KH)</div><div class="dose" style="color:#2fa36b">3 × 8–10</div><p class="nt">Rumpf fest, kein Hohlkreuz. Gewicht pro Hantel.</p></div><div class="ex"><div class="en">Hip Thrust <a href="rumpf-katalog.html">Katalog Nr. 28</a></div><div class="dose" style="color:#2fa36b">3 × 10</div><p class="nt">Zweiter, leichter Beinreiz der Woche.</p></div><div class="ex"><div class="en">Rückenstrecker an der Bank <a href="rumpf-katalog.html">Katalog Nr. 25</a> <span class="tag" style="font-size:12px;padding:1px 8px">optional</span></div><div class="dose" style="color:#2fa36b">3 × 12</div></div></div><div class="blk"><h3>Rumpf: Calisthenics-Skills<small>90 s Pause</small></h3><div class="ex"><div class="en">L-Sit / Tuck Hold <a href="rumpf-katalog.html">Katalog Nr. 12</a></div><div class="dose" style="color:#2fa36b">4 × 10–20 s</div></div><div class="ex"><div class="en">Dragon Flag (Knie gebeugt) <a href="rumpf-katalog.html">Katalog Nr. 13</a></div><div class="dose" style="color:#2fa36b">3 × 3–5, langsam</div><p class="nt">Nur ablassen, wenn hoch noch nicht geht.</p></div><div class="ex"><div class="en">Scheibenwischer am Boden <a href="rumpf-katalog.html">Katalog Nr. 5</a></div><div class="dose" style="color:#2fa36b">3 × 6–10</div><p class="nt">Später im Hang an der Stange.</p></div></div><div class="blk"><h3>Beweglichkeit<small>10 min</small></h3><div class="ex"><div class="en">Hüftbeuger, Adduktoren, Brustwirbelsäule</div><div class="dose" style="color:#2fa36b">1 × 10 min</div><p class="nt">Dein Ziel: richtig beweglich. Jede Position 60–90 s.</p></div></div></div></section></div></noscript>
+
+<section id="fort" class="wrap">
+ <h2>Dein Fortschritt</h2>
+ <div class="kpis" id="kpis"></div>
+ <div class="pick" id="pick" role="group" aria-label="Übung für den Verlauf"></div>
+ <div class="chart"><h3 id="ct"></h3><p id="cs"></p><svg id="svg" role="img" aria-label="Verlauf"></svg><ul class="hist" id="hist"></ul></div>
+</section>
+
+<section class="dark">
+ <div class="wrap">
+  <h2>So verteilt sich die Belastung</h2>
+  <p class="lead">Boxen ist gesetzt, also passt sich die Kraft an. Nach dem harten Kondi-Montag arbeitet der Oberkörper, nach der lockeren Technik am Mittwoch kommen die Beine dran. Freitag nach dem Sparring nur leichte Arbeit, Sonntag bekommt den größten Kraftblock.</p>
+  <div class="load" id="load"></div>
+  <div class="lg"><span><i style="background:#e5383b"></i>Boxen</span><span><i style="background:#8d96a3"></i>Kraft</span><span><i style="background:#3f8f6b"></i>Rumpf + Mobility</span></div>
+  <div class="rules">
+   <div><h3>Die Ampel entscheidet</h3><p>Du weißt nie, was der Coach macht. Also stellst du nach dem Boxen ehrlich ein, wie du dich fühlst. <strong>Gelb</strong> nimmt die optionalen Übungen raus und einen Satz weg. <strong>Rot</strong> heißt: nur Klimmzüge und Rumpf, dann heim.</p></div>
+   <div><h3>Doppelte Progression</h3><p>Jede Übung hat eine Wiederholungsspanne. Schaffst du in allen Sätzen das obere Ende, gibt es beim nächsten Mal <strong>+2,5 kg</strong> (Beine +5 kg). Dann wieder unten anfangen.</p></div>
+   <div><h3>Klimmzüge: erst sauber, dann Gewicht</h3><p>Gewicht kommt erst an den Gürtel, wenn du <strong>3 × 8 mit Körpergewicht</strong> sauber schaffst. Bis dahin sind die „schweren“ Sätze einfach Körpergewicht mit voller Spannung und 3 s ablassen. Gleiches gilt für Dips mit 3 × 10.</p></div>
+   <div><h3>Freitag nach Kopftreffern</h3><p>War das Sparring hart oder hast du Kopftreffer kassiert, fällt die Kraft komplett weg. Nur Rumpf am Boden, Dehnen, essen, schlafen. Das Gehirn braucht die Pause mehr als der Bizeps.</p></div>
+   <div><h3>Leiste schützen</h3><p>Kein Joggen, Boxen ist dein Cardio. Copenhagen Plank am Mittwoch ist Pflicht. Zieht es beim Beinheben, nimm Reverse Crunch (Katalog Nr. 14).</p></div>
+   <div><h3>Recomp passiert in der Küche</h3><p><strong>180 g Eiweiß</strong> pro Tag, Hauptmahlzeit nach dem Training. Die Flanken siehst du erst, wenn der Bauchumfang sinkt. Wöchentlich wiegen, Sonntag Bilanz.</p></div>
+  </div>
+ </div>
+</section>
+
+
+<footer class="wrap">Rumpf-Übungen mit Nummer stammen aus deinem <a href="rumpf-katalog.html">Rumpf-Katalog</a>. Deine Einträge werden nur in diesem Browser auf diesem Gerät gespeichert, niemand sonst sieht sie.</footer>
+
+<script>
+if(!Array.prototype.at){Object.defineProperty(Array.prototype,'at',{value:function(n){n=Math.trunc(n)||0;if(n<0)n+=this.length;return this[n]},configurable:true,writable:true})}
+{
+  let persist2 = function(d) {
+    const o = S[d];
+    if (!o) return;
+    o.t = Date.now();
+    try {
+      const l = local();
+      l[d] = o;
+      localStorage.setItem("boxkraft-log", JSON.stringify(l));
+    } catch (e) {
+    }
+    if (!db) return;
+    queue[d] = 1;
+    if (busy) return;
+    const run = async () => {
+      const k = Object.keys(queue)[0];
+      if (!k) {
+        busy = false;
+        return;
+      }
+      busy = true;
+      delete queue[k];
+      try {
+        await db.doc("sessions/" + k).set(JSON.parse(JSON.stringify(S[k])));
+        setSync2("Gespeichert");
+      } catch (e) {
+        setSync2("Speichern fehlgeschlagen, lokal gesichert");
+      }
+      run();
+    };
+    run();
+  }, later2 = function() {
+    clearTimeout(tmr);
+    setSync2("Speichert\u2026");
+    tmr = setTimeout(() => persist2(date), 700);
+  }, setSync2 = function(t) {
+    const e = document.getElementById("sync");
+    if (e) e.textContent = t;
+  }, hist2 = function(id, before) {
+    return Object.values(S).filter((o) => o.ex && o.ex[id] && (!before || o.date < before) && o.ex[id].some((x) => num(x.v) != null || x.d)).sort((a, b) => a.date < b.date ? -1 : 1);
+  }, top2 = function(sets) {
+    let w = null, v = null;
+    for (const x of sets) {
+      const ww = num(x.w) || 0, vv = num(x.v);
+      if (vv == null) continue;
+      if (w == null || ww > w || ww === w && vv > v) {
+        w = ww;
+        v = vv;
+      }
+    }
+    return w == null ? null : { w, v };
+  }, best2 = function(id, before) {
+    let b = null;
+    for (const o of hist2(id, before)) {
+      const t = top2(o.ex[id]);
+      if (t && (!b || t.w > b.w || t.w === b.w && t.v > b.v)) b = t;
+    }
+    return b;
+  }, setsStr2 = function(id, sets) {
+    const e = EX[id];
+    return sets.filter((x) => num(x.v) != null).map((x) => {
+      const w = num(x.w);
+      return (w ? (e.w === "+kg" ? "+" : "") + fmt(w) + " kg \xD7 " : "") + fmt(num(x.v)) + (e.u !== "r" ? " " + UN[e.u] : "");
+    }).join(", ");
+  }, count2 = function(e, bl) {
+    if (bl.box) return amp === "r" ? 0 : amp === "y" && e.o ? 0 : e.s;
+    if (amp === "r") return e.k ? 2 : 0;
+    if (amp === "y") return e.o ? 0 : Math.max(2, e.s - 1);
+    return e.s;
+  }, render2 = function() {
+    const d = DAYS.find((x) => x.id === cur);
+    document.documentElement.style.setProperty("--c", d.col);
+    week.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.id === cur));
+    const o = S[date] || { ex: {} }, dis = ready ? "" : " disabled";
+    let done = 0, all = 0;
+    const html = d.blocks.map((bl) => '<div class="blk"><h3>'.concat(esc(bl.t), "<small>").concat(esc(bl.m), "</small></h3>").concat(bl.ex.map((e) => {
+      const cur2 = o.ex[e.id] || [], u = e.u || "r";
+      const n = Math.max(count2(e, bl), cur2.filter((x) => num(x.v) != null || x.d).length);
+      all += n;
+      const prev = hist2(e.id, date).pop(), ps = prev ? prev.ex[e.id] : [];
+      let rows = "";
+      for (let i = 0; i < n; i++) {
+        const x = cur2[i] || {}, p = ps[i] || {};
+        if (u === "x") {
+          const on = !!x.d;
+          if (on) done++;
+          rows += '<label class="tick"><input type="checkbox" data-e="'.concat(e.id, '" data-i="').concat(i, '" data-f="d" ').concat(on ? "checked" : "").concat(dis, ' aria-label="').concat(esc(e.n), " Runde ").concat(i + 1, '"><span>').concat(i + 1, "</span></label>");
+          continue;
+        }
+        const ok = num(x.v) != null;
+        if (ok) done++;
+        rows += '<div class="sr'.concat(ok ? " ok" : "", '"><span class="si">').concat(i + 1, "</span>").concat(e.w ? '<input type="text" inputmode="decimal" data-e="'.concat(e.id, '" data-i="').concat(i, '" data-f="w" value="').concat(esc(x.w), '" placeholder="').concat(esc(p.w || (e.w === "+kg" ? "0" : "\u2013")), '" aria-label="').concat(esc(e.n), " Satz ").concat(i + 1, ' Gewicht"').concat(dis, '><span class="u">').concat(e.w === "+kg" ? "+kg" : "kg", "</span>") : "", '<input type="text" inputmode="decimal" data-e="').concat(e.id, '" data-i="').concat(i, '" data-f="v" value="').concat(esc(x.v), '" placeholder="').concat(esc(p.v || UN[u]), '" aria-label="').concat(esc(e.n), " Satz ").concat(i + 1, " ").concat(UN[u], '"').concat(dis, '><span class="u">').concat(UN[u], "</span></div>");
+      }
+      const b = best2(e.id, date), t = top2(cur2);
+      const isPr = u !== "x" && b && t && (t.w > b.w || t.w === b.w && t.v > b.v);
+      const last = u === "x" ? "" : '<div class="last">'.concat(prev ? "<span>Letztes Mal (".concat(dShort(prev.date), "): ").concat(esc(setsStr2(e.id, ps)), '</span><button class="cp" data-copy="').concat(e.id, '"').concat(dis, ">\xFCbernehmen</button>") : "<span>Noch kein Eintrag. Trag einfach ein, was du schaffst.</span>").concat(isPr ? '<span class="pr">Neuer Bestwert</span>' : "", "</div>");
+      return '<div class="ex'.concat(n ? "" : " off", '"><div class="en">').concat(esc(e.n)).concat(e.kn ? '<a href="'.concat(K, '">Katalog Nr. ').concat(e.kn, "</a>") : "").concat(e.o ? ' <span class="tag" style="font-size:12px;padding:1px 8px">optional</span>' : "", '</div><div class="dose">').concat(count2(e, bl) ? count2(e, bl) + " \xD7 " : "").concat(esc(e.r), "</div>").concat(e.x ? '<p class="nt">'.concat(esc(e.x), "</p>") : "").concat(last, '<div class="sets">').concat(rows, "</div></div>");
+    }).join(""), "</div>")).join("");
+    const A = AMP[amp];
+    const ex = document.activeElement && document.activeElement.dataset, foc = ex && ex.e ? [ex.e, ex.i, ex.f] : null;
+    document.getElementById("day").innerHTML = '<div class="top"><div><h2>'.concat(d.name, ": <span>").concat(esc(d.focus), '</span></h2><div class="meta"><span class="tag">').concat(esc(d.box), '</span><span class="tag">').concat(esc(d.dur), '</span></div></div>\n <div class="amp" role="group" aria-label="Tagesform nach dem Boxen"><p>Wie f\xFChlst du dich nach dem Boxen?</p>').concat(Object.entries(AMP).map(([k, v]) => '<button class="ab" data-a="'.concat(k, '" style="--a:').concat(v.c, '" aria-pressed="').concat(k === amp, '"><i></i>').concat(v.n, "</button>")).join(""), '</div></div>\n <p class="why">').concat(esc(d.why), '</p>\n <div class="ampnote" style="--a:').concat(A.c, '"><b>').concat(A.n, ":</b> ").concat(esc(A.t), '</div>\n <div class="log"><label>Datum der Einheit<input type="date" id="date" value="').concat(date, '"></label><label>K\xF6rpergewicht (kg)<input type="text" inputmode="decimal" id="bw" value="').concat(esc(o.bw), '" placeholder="z. B. 105"').concat(dis, '></label><span class="sync" id="sync">').concat(ready ? mode === "db" ? "Speichert automatisch, auf allen Ger\xE4ten" : "Speichert nur in diesem Browser" : "L\xE4dt deine Daten\u2026", '</span></div>\n <div class="blocks">').concat(html, '</div>\n <div class="bar"><span id="prog">').concat(done, " von ").concat(all, ' S\xE4tzen eingetragen. Leere Felder zeigen grau deine Werte vom letzten Mal.</span></div>\n <div class="restbox"><b>Dienstag, Donnerstag, Samstag:</b> kein Gym. Ziel 8.000 bis 10.000 Schritte, 10 min Dehnen (H\xFCfte, Adduktoren, Brust), 180 g Eiwei\xDF trotzdem halten. Wenn du Dienstag doch zum Boxen gehst, dann ohne Krafttraining danach.</div>');
+    if (foc) {
+      const el = document.querySelector('#day [data-e="'.concat(foc[0], '"][data-i="').concat(foc[1], '"][data-f="').concat(foc[2], '"]'));
+      if (el) el.focus();
+    }
+  }, weekStart2 = function() {
+    const t = /* @__PURE__ */ new Date();
+    t.setHours(0, 0, 0, 0);
+    t.setDate(t.getDate() - (t.getDay() + 6) % 7);
+    return t;
+  }, renderFort2 = function() {
+    const all = Object.values(S).filter((o) => o.ex && Object.keys(o.ex).length).sort((a, b) => a.date < b.date ? -1 : 1);
+    const ws = weekStart2(), thisW = all.filter((o) => /* @__PURE__ */ new Date(o.date + "T12:00") >= ws).length;
+    const bws = Object.values(S).filter((o) => num(o.bw) != null).sort((a, b) => a.date < b.date ? -1 : 1);
+    const kz = best2("klimmzug"), dp = best2("dips");
+    const bwTxt = bws.length ? fmt(num(bws.at(-1).bw)) + " kg" : "\u2013";
+    const bwCh = bws.length > 1 ? num(bws.at(-1).bw) - num(bws[0].bw) : null;
+    const bk = (x) => x ? x.w ? "+" + fmt(x.w) + " kg \xD7 " + fmt(x.v) : fmt(x.v) + " Wdh" : "\u2013";
+    document.getElementById("kpis").innerHTML = [
+      [all.length, "Einheiten eingetragen", ""],
+      [thisW + " / 4", "Einheiten diese Woche", ""],
+      [bk(kz), "Bester Klimmzug-Satz", ""],
+      [bk(dp), "Bester Dip-Satz", ""],
+      [bwTxt, "K\xF6rpergewicht", bwCh != null ? (bwCh <= 0 ? "" : "+") + fmt(bwCh) + " kg seit Start" : ""]
+    ].map(([b, s, m]) => '<div class="kpi"><b>'.concat(esc(b), "</b><span>").concat(esc(s), "</span>").concat(m ? "<br><em>".concat(esc(m), "</em>") : "", "</div>")).join("");
+    document.getElementById("pick").innerHTML = MAIN.map((id) => '<button data-p="'.concat(id, '" aria-pressed="').concat(id === pickEx, '">').concat(id === "bw" ? "K\xF6rpergewicht" : esc(EX[id].n), "</button>")).join("");
+    drawChart2();
+  }, drawChart2 = function() {
+    const id = pickEx, svg = document.getElementById("svg");
+    let label, unit;
+    if (id === "bw") {
+      const r = Object.values(S).filter((o) => num(o.bw) != null).sort((a, b) => a.date < b.date ? -1 : 1);
+      pts = r.map((o) => ({ d: o.date, y: num(o.bw), t: fmt(num(o.bw)) + " kg" }));
+      label = "K\xF6rpergewicht";
+      unit = "kg";
+      document.getElementById("hist").innerHTML = r.slice(-8).reverse().map((o) => "<li><b>".concat(dShort(o.date), "</b><span>").concat(esc(fmt(num(o.bw))), " kg</span></li>")).join("");
+    } else {
+      const e = EX[id], h = hist2(id);
+      const useW = h.some((o) => o.ex[id].some((x) => num(x.w)));
+      pts = h.map((o) => {
+        const t = top2(o.ex[id]);
+        return t && { d: o.date, y: useW ? t.w : t.v, t: useW ? (e.w === "+kg" ? "+" : "") + fmt(t.w) + " kg \xD7 " + fmt(t.v) : fmt(t.v) + " " + UN[e.u] };
+      }).filter(Boolean);
+      label = e.n + (useW ? ": schwerster Satz" : ": bester Satz");
+      unit = useW ? "kg" : UN[e.u];
+      document.getElementById("hist").innerHTML = h.slice(-8).reverse().map((o) => "<li><b>".concat(dShort(o.date), "</b><span>").concat(esc(setsStr2(id, o.ex[id])), "</span></li>")).join("");
+    }
+    document.getElementById("ct").textContent = label;
+    const f = pts[0], l = pts.at(-1);
+    document.getElementById("cs").textContent = pts.length > 1 ? "Von ".concat(f.t, " (").concat(dShort(f.d), ") auf ").concat(l.t, " (").concat(dShort(l.d), ").") : pts.length ? "Ein Eintrag bisher. Ab dem zweiten siehst du die Kurve." : "Noch keine Eintr\xE4ge. Trag beim n\xE4chsten Training deine S\xE4tze ein.";
+    const W = svg.clientWidth || 600, H = 220, p = { l: 40, r: 16, t: 16, b: 26 };
+    if (pts.length < 1) {
+      svg.innerHTML = "";
+      return;
+    }
+    const t0 = new Date(f.d).getTime(), t1 = Math.max(new Date(l.d).getTime(), t0 + 864e5);
+    let lo = Math.min(...pts.map((q) => q.y)), hi = Math.max(...pts.map((q) => q.y));
+    if (hi - lo < 1) {
+      hi += 1;
+      lo -= 1;
+    }
+    const X = (d) => p.l + (new Date(d).getTime() - t0) / (t1 - t0) * (W - p.l - p.r), Y = (y) => p.t + (hi - y) / (hi - lo) * (H - p.t - p.b);
+    const ticks = [lo, (lo + hi) / 2, hi];
+    svg.setAttribute("viewBox", "0 0 ".concat(W, " ").concat(H));
+    svg.innerHTML = ticks.map((v) => '<line x1="'.concat(p.l, '" x2="').concat(W - p.r, '" y1="').concat(Y(v), '" y2="').concat(Y(v), '" stroke="var(--line)"/><text x="').concat(p.l - 6, '" y="').concat(Y(v) + 4, '" text-anchor="end">').concat(fmt(v), "</text>")).join("") + '<polyline fill="none" stroke="var(--c)" stroke-width="3" stroke-linejoin="round" points="'.concat(pts.map((q) => X(q.d) + "," + Y(q.y)).join(" "), '"/>') + pts.map((q) => '<circle cx="'.concat(X(q.d), '" cy="').concat(Y(q.y), '" r="4.5" fill="var(--c)"><title>').concat(dShort(q.d), ": ").concat(esc(q.t), "</title></circle>")).join("") + '<text x="'.concat(p.l, '" y="').concat(H - 6, '">').concat(dShort(f.d), "</text>") + (pts.length > 1 ? '<text x="'.concat(W - p.r, '" y="').concat(H - 6, '" text-anchor="end">').concat(dShort(l.d), "</text>") : "");
+  }, loaded2 = function(data, m) {
+    S = data;
+    mode = m;
+    ready = true;
+    render2();
+    renderFort2();
+  };
+  var persist = persist2, later = later2, setSync = setSync2, hist = hist2, top = top2, best = best2, setsStr = setsStr2, count = count2, render = render2, weekStart = weekStart2, renderFort = renderFort2, drawChart = drawChart2, loaded = loaded2;
+  const K = "rumpf-katalog.html";
+  const AMP = { g: { n: "Gr\xFCn", c: "#2fa36b", t: "Volles Programm. Du hast noch Saft." }, y: { n: "Gelb", c: "#e0a526", t: "Optionale \xDCbungen fallen weg, jede \xDCbung einen Satz weniger (mindestens 2)." }, r: { n: "Rot", c: "#e5383b", t: "Nur die \xDCbungen mit Rot-Kern: Klimmz\xFCge und Rumpf, je 2 S\xE4tze. Dann heim, essen, schlafen." } };
+  const UN = { r: "Wdh", s: "Sek", m: "m" };
+  const DAYS = [
+    {
+      id: "mo",
+      d: "Mo",
+      name: "Montag",
+      box: "Boxen 18:30, meist Kondition",
+      focus: "Oberk\xF6rper schwer",
+      dur: "ca. 40 min Kraft",
+      col: "#e5383b",
+      load: [55, 35, 10],
+      why: "Nach Kondi sind Beine und Lunge platt, Brust und R\xFCcken aber noch frisch. Deshalb die schweren Grund\xFCbungen f\xFCr oben. Dips und Klimmz\xFCge zuerst, solange die Kraft da ist.",
+      blocks: [
+        { t: "Kraft", m: "2\u20133 min Pause", ex: [
+          { id: "dips", n: "Dips (gewichtet)", s: 4, r: "5\u20136", x: "Schwerer Tag. Oben Schultern tief, unten 90\xB0 im Ellbogen.", k: 1, w: "+kg" },
+          { id: "klimmzug", n: "Klimmz\xFCge (schwer)", s: 4, r: "5\u20136", x: "Mit Gewicht, sobald 3 \xD7 8 sauber klappt.", kn: 33, k: 1, w: "+kg" },
+          { id: "rudern", n: "Langhantel-Rudern vorgebeugt", s: 3, r: "8", x: "R\xFCcken gerade, zum Bauchnabel ziehen.", kn: 35, w: "kg" },
+          { id: "bank", n: "Bankdr\xFCcken", s: 3, r: "6\u20138", x: "Nur wenn noch Zeit ist. Stand jetzt 60 kg, locker steigern.", o: 1, w: "kg" }
+        ] },
+        { t: "Rumpf: Flanken", m: "60 s Pause", ex: [
+          { id: "hipdips", n: "Seitst\xFCtz mit H\xFCftheben", s: 3, r: "12 / Seite", kn: 2, k: 1 },
+          { id: "pallof", n: "Pallof Press", s: 3, r: "10 / Seite, 2 s halten", kn: 7, x: "Anti-Rotation, perfekt f\xFCr den Clinch." }
+        ] }
+      ]
+    },
+    { id: "di", d: "Di", rest: 1 },
+    {
+      id: "mi",
+      d: "Mi",
+      name: "Mittwoch",
+      box: "Boxen 18:30, meist Technik",
+      focus: "Beine + R\xFCcken",
+      dur: "ca. 45 min Kraft",
+      col: "#3b82f6",
+      load: [40, 48, 12],
+      why: "Technik kostet wenig Kraft in den Beinen. Das ist dein einziger echter Beintag, also hier Kniebeugen und H\xFCftstrecker. Klimmz\xFCge diesmal leichter mit mehr Wiederholungen.",
+      blocks: [
+        { t: "Kraft", m: "2\u20133 min Pause", ex: [
+          { id: "kniebeuge", n: "Kniebeugen", s: 4, r: "5", x: "Stand 70 kg. Jede Woche +2,5 bis 5 kg, solange die Technik h\xE4lt.", w: "kg" },
+          { id: "rdl", n: "Rum\xE4nisches Kreuzheben", s: 3, r: "6\u20138", kn: 29, x: "H\xFCfte nach hinten, Stange am Bein entlang.", w: "kg" },
+          { id: "klimmzug", n: "Klimmz\xFCge (Volumen)", s: 3, r: "8\u201310", kn: 33, x: "K\xF6rpergewicht. Bei Bedarf Band oder Negativ-Wdh.", k: 1, w: "+kg" },
+          { id: "bss", n: "Bulgarische Split Squats", s: 3, r: "8 / Bein", x: "Leiste im Blick behalten, Schritt nicht zu weit.", o: 1, w: "kg" }
+        ] },
+        { t: "Rumpf: Unterbauch + Leiste", m: "60 s Pause", ex: [
+          { id: "copenhagen", n: "Copenhagen Plank", s: 3, r: "20 s / Seite", kn: 3, x: "Pflicht f\xFCr die Leiste. Einstieg mit Knie auf der Bank.", k: 1, u: "s" },
+          { id: "beinheben", n: "H\xE4ngendes Beinheben", s: 3, r: "8\u201310", kn: 10, x: "Becken einrollen, 3 s ablassen. Zieht die Leiste: Reverse Crunch.", k: 1 }
+        ] }
+      ]
+    },
+    { id: "do", d: "Do", rest: 1 },
+    {
+      id: "fr",
+      d: "Fr",
+      name: "Freitag",
+      box: "Sparring 18:30",
+      focus: "Kurz und leicht",
+      dur: "ca. 25 min Kraft",
+      col: "#f08c2b",
+      load: [65, 20, 15],
+      why: "Sparring belastet Kopf und Nervensystem. Deshalb nichts Schweres, keine Maximals\xE4tze. Nur Klimmzug-Technik, Haltung und tiefe Rumpfstabilit\xE4t, die die Wirbels\xE4ule nach dem Sparring wieder sortiert.",
+      blocks: [
+        { t: "Kraft leicht", m: "90 s Pause", ex: [
+          { id: "klimmzug", n: "Klimmz\xFCge (submaximal)", s: 3, r: "2 vor Versagen", kn: 33, x: "Nicht ausbelasten. Saubere Wiederholungen sammeln.", k: 1, w: "+kg" },
+          { id: "australian", n: "Australian Pull-ups", s: 3, r: "12", kn: 34, x: "F\xFCr den oberen R\xFCcken und die Haltung." },
+          { id: "farmer", n: "Farmer\u2019s Walk", s: 3, r: "40 m", kn: 39, x: "Schwer, aber locker. Griff und Rumpf. Gewicht pro Hand.", o: 1, w: "kg", u: "m" }
+        ] },
+        { t: "Rumpf: Stabilit\xE4t", m: "45 s Pause", ex: [
+          { id: "deadbug", n: "Dead Bug", s: 3, r: "8 / Seite", kn: 21, k: 1 },
+          { id: "birddog", n: "Bird Dog", s: 2, r: "8 / Seite", kn: 27, k: 1 },
+          { id: "seitstuetz", n: "Seitst\xFCtz", s: 2, r: "30\u201345 s / Seite", kn: 1, u: "s" }
+        ] }
+      ]
+    },
+    { id: "sa", d: "Sa", rest: 1 },
+    {
+      id: "so",
+      d: "So",
+      name: "Sonntag",
+      box: "Freies Training 10:00",
+      focus: "Ganzk\xF6rper + Skills",
+      dur: "ca. 60 min Kraft",
+      col: "#2fa36b",
+      load: [25, 55, 20],
+      why: "Du bestimmst selbst, also nur 20 min Boxen (Sack, Schatten) und dann der gr\xF6\xDFte Kraftblock der Woche. Dips mit vielen Wiederholungen als Gegenst\xFCck zum schweren Montag, dazu Calisthenics-Skills f\xFCr den Rumpf und Dehnen.",
+      blocks: [
+        { t: "Boxen frei", m: "20 min", box: 1, ex: [
+          { id: "schatten", n: "Schattenboxen", s: 3, r: "3 min", x: "Locker warm werden, Technik vom Mittwoch wiederholen.", u: "x" },
+          { id: "sack", n: "Sandsack", s: 4, r: "3 min", x: "Kombinationen, 1 min Pause.", o: 1, u: "x" }
+        ] },
+        { t: "Kraft", m: "2 min Pause", ex: [
+          { id: "dips", n: "Dips (Volumen)", s: 4, r: "8\u201312", x: "Leichter als Montag, voller Bewegungsumfang.", k: 1, w: "+kg" },
+          { id: "klimmzug", n: "Klimmz\xFCge (schwer)", s: 4, r: "4\u20136", kn: 33, x: "Wie Montag. Gewicht erst ab 3 \xD7 8 sauber.", k: 1, w: "+kg" },
+          { id: "schulter", n: "Schulterdr\xFCcken stehend (KH)", s: 3, r: "8\u201310", x: "Rumpf fest, kein Hohlkreuz. Gewicht pro Hantel.", w: "kg" },
+          { id: "hipthrust", n: "Hip Thrust", s: 3, r: "10", kn: 28, x: "Zweiter, leichter Beinreiz der Woche.", w: "kg" },
+          { id: "rueckenstrecker", n: "R\xFCckenstrecker an der Bank", s: 3, r: "12", kn: 25, o: 1 }
+        ] },
+        { t: "Rumpf: Calisthenics-Skills", m: "90 s Pause", ex: [
+          { id: "lsit", n: "L-Sit / Tuck Hold", s: 4, r: "10\u201320 s", kn: 12, k: 1, u: "s" },
+          { id: "dragon", n: "Dragon Flag (Knie gebeugt)", s: 3, r: "3\u20135, langsam", kn: 13, x: "Nur ablassen, wenn hoch noch nicht geht." },
+          { id: "wiper", n: "Scheibenwischer am Boden", s: 3, r: "6\u201310", kn: 5, x: "Sp\xE4ter im Hang an der Stange.", k: 1 }
+        ] },
+        { t: "Beweglichkeit", m: "10 min", box: 1, ex: [
+          { id: "mobility", n: "H\xFCftbeuger, Adduktoren, Brustwirbels\xE4ule", s: 1, r: "10 min", x: "Dein Ziel: richtig beweglich. Jede Position 60\u201390 s.", u: "x" }
+        ] }
+      ]
+    }
+  ];
+  const EX = {};
+  DAYS.forEach((d) => (d.blocks || []).forEach((b) => b.ex.forEach((e) => {
+    if (!EX[e.id]) EX[e.id] = { n: e.n.replace(/\s*\(.*\)$/, ""), w: e.w, u: e.u || "r" };
+  })));
+  const MAIN = ["dips", "klimmzug", "kniebeuge", "rdl", "bank", "rudern", "schulter", "copenhagen", "lsit", "bw"];
+  const esc = (s) => String(s != null ? s : "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  const num = (s) => {
+    const x = parseFloat(String(s != null ? s : "").replace(",", "."));
+    return isFinite(x) ? x : null;
+  };
+  const fmt = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
+  const today = () => {
+    const t = /* @__PURE__ */ new Date();
+    return t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+  };
+  const dayOf = (s) => ["so", "mo", "di", "mi", "do", "fr", "sa"][(/* @__PURE__ */ new Date(s + "T12:00")).getDay()];
+  const dShort = (s) => {
+    const [y, m, d] = s.split("-");
+    return d + "." + m + "." + y.slice(2);
+  };
+  const ui = (() => {
+    try {
+      return JSON.parse(localStorage.getItem("boxkraft") || "{}");
+    } catch (e) {
+      return {};
+    }
+  })();
+  const saveUi = () => {
+    try {
+      localStorage.setItem("boxkraft", JSON.stringify({ day: cur, amp, ex: pickEx }));
+    } catch (e) {
+    }
+  };
+  let S = {};
+  let ready = false, db = null, mode = "l\xE4dt";
+  let date = today();
+  const order = ["mo", "mi", "fr", "so"];
+  const near = (d) => order.includes(d) ? d : { di: "mi", do: "fr", sa: "so" }[d] || "mo";
+  let cur = near(dayOf(date));
+  let amp = ui.amp || "g", pickEx = ui.ex || "klimmzug";
+  const local = () => {
+    try {
+      return JSON.parse(localStorage.getItem("boxkraft-log") || "{}");
+    } catch (e) {
+      return {};
+    }
+  };
+  const sess = () => S[date] || (S[date] = { date, day: cur, amp, ex: {} });
+  const queue = {};
+  let busy = false;
+  let tmr = null;
+  const week = document.getElementById("week");
+  week.innerHTML = DAYS.map((d) => d.rest ? '<div class="wd rest" aria-hidden="true"><b>'.concat(d.d, "</b><small>Ruhe, Schritte, Dehnen</small><i></i></div>") : '<button class="wd" data-id="'.concat(d.id, '" style="--dc:').concat(d.col, '" aria-pressed="false"><b>').concat(d.d, "</b><small>").concat(esc(d.focus), '</small><i><span style="width:').concat(d.load[0] + d.load[1], '%"></span></i></button>')).join("");
+  week.addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    cur = b.dataset.id;
+    if (S[date]) S[date].day = cur;
+    saveUi();
+    render2();
+  });
+  document.getElementById("load").innerHTML = DAYS.filter((d) => !d.rest).map((d) => '<div class="lr"><b>'.concat(d.name, '</b><div class="lt"><span style="width:').concat(d.load[0], '%;background:#e5383b">').concat(d.id === "fr" ? "Sparring" : "Boxen", '</span><span style="width:').concat(d.load[1], '%;background:#8d96a3">').concat(esc(d.focus), '</span><span style="width:').concat(d.load[2], '%;background:#3f8f6b"></span></div></div>')).join("");
+  const dayEl = document.getElementById("day");
+  dayEl.addEventListener("click", (e) => {
+    const a = e.target.closest(".ab");
+    if (a) {
+      amp = a.dataset.a;
+      if (S[date]) S[date].amp = amp;
+      saveUi();
+      render2();
+      return;
+    }
+    const c = e.target.closest("[data-copy]");
+    if (c && ready) {
+      const id = c.dataset.copy, p = hist2(id, date).pop();
+      if (!p) return;
+      sess().ex[id] = p.ex[id].map((x) => {
+        var _a, _b;
+        return { w: (_a = x.w) != null ? _a : "", v: (_b = x.v) != null ? _b : "" };
+      });
+      sess().day = cur;
+      persist2(date);
+      render2();
+      renderFort2();
+    }
+  });
+  dayEl.addEventListener("input", (e) => {
+    const t = e.target;
+    if (!ready) return;
+    if (t.id === "bw") {
+      sess().bw = t.value;
+      later2();
+      return;
+    }
+    const id = t.dataset.e;
+    if (!id) return;
+    const o = sess();
+    o.day = cur;
+    o.amp = amp;
+    const arr = o.ex[id] || (o.ex[id] = []);
+    const i = +t.dataset.i;
+    while (arr.length <= i) arr.push({});
+    if (t.dataset.f === "d") arr[i].d = t.checked;
+    else arr[i][t.dataset.f] = t.value;
+    const row = t.closest(".sr");
+    if (row) row.classList.toggle("ok", num(arr[i].v) != null);
+    later2();
+  });
+  dayEl.addEventListener("change", (e) => {
+    var _a;
+    const t = e.target;
+    if (t.id === "date" && t.value) {
+      date = t.value;
+      cur = ((_a = S[date]) == null ? void 0 : _a.day) || near(dayOf(date));
+      render2();
+      return;
+    }
+    if (t.dataset.e) {
+      renderFort2();
+      const a = document.querySelectorAll("#day .sr").length + document.querySelectorAll("#day .tick").length, dn = document.querySelectorAll("#day .sr.ok").length + document.querySelectorAll("#day .tick input:checked").length;
+      document.getElementById("prog").textContent = dn + " von " + a + " S\xE4tzen eingetragen. Leere Felder zeigen grau deine Werte vom letzten Mal.";
+    }
+    if (t.id === "bw") renderFort2();
+  });
+  let pts = [];
+  document.getElementById("pick").addEventListener("click", (e) => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    pickEx = b.dataset.p;
+    saveUi();
+    renderFort2();
+  });
+  if (window.ResizeObserver) {
+    const ro = new ResizeObserver(() => drawChart2());
+    ro.observe(document.getElementById("svg"));
+  } else window.addEventListener("resize", () => drawChart2());
+  render2();
+  renderFort2();
+  (async () => {
+    var _a;
+    let fallback = setTimeout(() => {
+      if (!ready) loaded2(local(), "local");
+    }, 1e4);
+    try {
+      db = ((_a = window.claude) == null ? void 0 : _a.use) ? await window.claude.use("db") : null;
+      if (!db) {
+        clearTimeout(fallback);
+        if (!ready) loaded2(local(), "local");
+        return;
+      }
+      let first = true;
+      db.collection("sessions").onSnapshot((snap) => {
+        if (snap.metadata && snap.metadata.fromCache && first && !snap.docs.length) return;
+        const m = {};
+        snap.docs.forEach((d) => {
+          const v = d.data();
+          if (v && v.date) m[v.date] = JSON.parse(JSON.stringify(v));
+        });
+        if (first) {
+          first = false;
+          clearTimeout(fallback);
+          if (ready && mode === "local") {
+            Object.assign(m, S);
+          }
+          const l = local();
+          for (const k in l) if (!m[k] || (l[k].t || 0) > (m[k].t || 0)) {
+            m[k] = l[k];
+            S[k] = l[k];
+            queue[k] = 1;
+          }
+          loaded2(m, "db");
+          Object.keys(queue).forEach((k) => persist2(k));
+          return;
+        }
+        const foc = document.activeElement && document.activeElement.closest && document.activeElement.closest("#day .sets,#day .log");
+        for (const k in m) {
+          if (k === date && foc) continue;
+          S[k] = m[k];
+        }
+        if (!foc) render2();
+        renderFort2();
+      }, (err) => {
+        clearTimeout(fallback);
+        db = null;
+        if (!ready) loaded2(local(), "local");
+      });
+    } catch (e) {
+      clearTimeout(fallback);
+      db = null;
+      if (!ready) loaded2(local(), "local");
+    }
+  })();
+}
+</script>
+</body>
+</html>
